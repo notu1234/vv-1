@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+<style>
+/* Romantic font import */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Dancing Script', cursive, Arial, sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(to bottom, #87CEEB, #bde0fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* Floating hearts */
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: 30px;
+    animation: float3D 6s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+@keyframes float3D {
+    0% { transform: translate3d(0,0,0) rotate(0deg); }
+    25% { transform: translate3d(20px,-30px,50px) rotate(15deg); }
+    50% { transform: translate3d(-20px,-60px,-50px) rotate(-15deg); }
+    75% { transform: translate3d(10px,-30px,20px) rotate(10deg); }
+    100% { transform: translate3d(0,0,0) rotate(0deg); }
+}
+
+/* Love letter / opening screen */
+#loveLetter {
+    position: absolute;
+    z-index: 3;
+    text-align: center;
+}
+
+#openHeart {
+    font-size: 100px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+#openHeart:hover {
+    transform: scale(1.2);
+}
+
+/* Image container with border */
+.image-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;   /* Fixed width */
+    height: 700px;  /* Fixed height */
+    border: 5px solid white; /* White border */
+    border-radius: 15px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+    background-color: #00000033; /* Slightly dark background */
+}
+
+/* Slideshow images inside box */
+.slide {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Maintain aspect ratio */
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    position: absolute;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Center message */
+#message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 60px;  /* bigger as requested */
+    font-weight: bold;
+    color: #ffffff;
+    z-index: 4;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    display: none; /* hidden until last photo */
+}
+
+#subtext {
+    font-size: 32px; /* increased for readability */
+    font-weight: normal;
+    margin-top: 20px;
+}
+
+/* Next button */
+#nextBtn {
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    padding: 15px 30px;
+    font-size: 24px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffffaa;
+    cursor: pointer;
+    z-index: 5;
+}
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Love letter / opening -->
+<div id="loveLetter">
+    <div id="openHeart">❤️</div>
+    <p style="font-size:32px; color:white; margin-top:20px;">Click the heart to open your surprise 💌</p>
+</div>
+
+<!-- Image container -->
+<div class="image-box" id="imageBox">
+    <img src="photo1.jpg" class="slide" id="slide1">
+    <img src="photo2.jpg" class="slide" id="slide2">
+    <img src="photo3.jpg" class="slide" id="slide3">
+    <img src="photo4.jpg" class="slide" id="slide4">
+    <img src="photo5.jpg" class="slide" id="slide5">
+</div>
+
+<!-- Next button -->
+<button id="nextBtn" style="display:none;">Next</button>
+
+<!-- Final message -->
+<div id="message">
+  Happy Birthday My dear 🤍
+  <div id="subtext">
+    You are truly someone special to me.<br>
+    Your smile, your vibe, everything about you feels different.<br>
+    Keep shining just the way you are 💖
+  </div>
+</div>
+
+<script>
+/* Floating hearts setup */
+const heartsContainer = document.getElementById('hearts');
+const colors = ['#FF0000', '#FFFFFF', '#FFD700']; // red, white, gold
+const numberOfHearts = 30;
+
+for(let i=0;i<numberOfHearts;i++){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerText = '❤️';
+    heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+    heart.style.left = Math.random()*100+'vw';
+    heart.style.top = Math.random()*100+'vh';
+    heart.style.fontSize = (25+Math.random()*25)+'px';
+    heart.style.animationDuration = (4+Math.random()*4)+'s';
+    heart.style.animationDelay = (Math.random()*4)+'s';
+    heartsContainer.appendChild(heart);
+}
+
+/* Slideshow setup */
+const slides = document.querySelectorAll('.slide');
+let currentSlide = 0;
+
+/* Elements */
+const loveLetter = document.getElementById('loveLetter');
+const openHeart = document.getElementById('openHeart');
+const nextBtn = document.getElementById('nextBtn');
+const message = document.getElementById('message');
+
+/* Open heart click */
+openHeart.onclick = function() {
+    loveLetter.style.display = 'none';
+    slides[0].classList.add('active');
+    nextBtn.style.display = 'block';
+}
+
+/* Next button click */
+nextBtn.onclick = function() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide++;
+    if(currentSlide < slides.length){
+        slides[currentSlide].classList.add('active');
+    } else {
+        // Last slide finished
+        nextBtn.style.display = 'none';
+        slides.forEach(s=>s.classList.remove('active'));
+        message.style.display = 'block';
+    }
+}
+</script>
+
+</body>
+</html>
